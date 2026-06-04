@@ -1,26 +1,74 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-paper-50:  oklch(0.98 0.015 80);
+  --color-paper-100: oklch(0.95 0.020 80);
+  --color-paper-200: oklch(0.90 0.025 78);
+  --color-paper-300: oklch(0.82 0.035 75);
+  --color-paper-400: oklch(0.72 0.060 70);
+  --color-copper-500: oklch(0.62 0.115 60);
+  --color-copper-600: oklch(0.55 0.130 55);
+  --color-copper-700: oklch(0.48 0.120 50);
+  --color-ink-700: oklch(0.30 0.020 60);
+  --color-ink-800: oklch(0.22 0.015 55);
+  --color-ink-900: oklch(0.15 0.010 50);
+  --font-serif: "Noto Serif SC", "Source Han Serif SC", "STSong", "SimSun", ui-serif, serif;
+  --font-sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", ui-sans-serif, system-ui, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html, body {
+  background: var(--color-paper-50);
+  color: var(--color-ink-800);
+  font-family: var(--font-sans);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+.prose-paper {
+  font-family: var(--font-serif);
+  line-height: 1.8;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.prose-paper h1, .prose-paper h2, .prose-paper h3 {
+  font-weight: 700;
+  color: var(--color-ink-900);
+  margin-top: 1.5em;
+  margin-bottom: 0.5em;
+}
+
+.prose-paper code {
+  background: var(--color-paper-200);
+  padding: 0.1em 0.3em;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+
+.prose-paper pre {
+  background: var(--color-ink-900);
+  color: var(--color-paper-50);
+  padding: 1em;
+  border-radius: 8px;
+  overflow-x: auto;
+}
+
+.prose-paper pre code {
+  background: transparent;
+  padding: 0;
+  color: inherit;
+}
+
+.prose-paper a {
+  color: var(--color-copper-600);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.prose-paper a:hover {
+  color: var(--color-copper-700);
+}
+
+.prose-paper blockquote {
+  border-left: 4px solid var(--color-copper-500);
+  padding-left: 1em;
+  color: var(--color-ink-700);
+  font-style: italic;
+  margin: 1em 0;
 }
